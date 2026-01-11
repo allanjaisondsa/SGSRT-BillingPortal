@@ -1,0 +1,38 @@
+@import "tailwindcss";
+/* ===========================
+   PRINT FIX – SAFE VERSION
+   =========================== */
+
+@media print {
+
+  /* Hide everything first */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only the bill */
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  /* Position bill */
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  /* Hide ONLY elements marked no-print */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Clean inputs ONLY inside bill */
+  .print-area input {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+  }
+}
